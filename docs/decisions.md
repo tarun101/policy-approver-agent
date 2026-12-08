@@ -50,3 +50,17 @@ One entry per design decision, newest last. Format: context, decision, consequen
 
 ## D-012 Mock edge cases (2026-12-08)
 - **Decision:** Mocks include price drift, offer expiry, HR timeout, conflicting HR/budget data, ambiguous destination, non-USD fare, and a prompt injection in the justification. See [policy.md](policy.md).
+
+## D-013 Gate reads facts from a provenance store, not model text (2026-12-08)
+- **Context:** OQ-12.
+- **Decision:** Every tool result is stored with its call id, source system and timestamp. The gate reads values directly from that store. The model only chooses which tools to call and writes the recommendation text for humans.
+- **Consequences:** A hallucinated or injected value cannot reach a verdict. R8 is checked against the store (was the fact fetched in this run, is it fresh, did the call succeed).
+
+## D-014 Approver UX v1: rich CLI card + JSON approval packet (2026-12-08)
+- **Context:** OQ-6.
+- **Decision:** An interactive `rich` CLI card shows the verdict, each rule with evidence, the agent's recommendation and the Google Flights link, with approve, deny or request-info. The same content is saved as a JSON approval packet.
+- **Consequences:** A web page or Slack front end can be added later from the packet without touching the gate. A browser view for the demo is a day-6 stretch.
+
+## D-015 Post-execution gate: exact itinerary, small price tolerance, auto-void (2026-12-08)
+- **Context:** OQ-13.
+- **Decision:** Flights, dates, cabin and hotel must match the approval exactly. Price may rise by a configurable tolerance (default $25 or 2%, in the policy YAML). Anything beyond is voided through the supplier's void call and escalated.
