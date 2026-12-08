@@ -25,4 +25,18 @@ One entry per design decision, newest last. Format: context, decision, consequen
 
 ## D-006 Agent books, with a human in the loop (2026-12-08)
 - **Decision:** After the gate, the agent books via a supplier tool, but only after a human confirms. A post-execution gate checks the booking against the approval.
-- **Open:** Whether `eligible` trips also need a human click before booking (see open-questions.md, OQ-1).
+- **Resolved by D-007.**
+
+## D-007 Every booking needs a human confirmation (2026-12-08)
+- **Context:** OQ-1, whether compliant trips auto-book.
+- **Decision:** Yes, every booking needs a human click. For `eligible` trips the traveler confirms the exact itinerary and price; no manager is needed. Escalations go to an approver.
+- **Consequences:** "Auto-approve" means "no manager approval needed", never "no human". A per-company setting to allow true auto-booking may come later.
+
+## D-008 Google Flights as an approver deep link only (2026-12-08)
+- **Context:** OQ-2. Google has no official public flights API; only third-party scrapers exist, with terms-of-service risk.
+- **Decision:** v1 shows the approver a "compare on Google Flights" deep link for the same search. Nothing scraped enters the decision path. An optional, off-by-default scraper-backed fare-benchmark adapter may come later.
+
+## D-009 Three-way verdict with hard rejects (2026-12-08)
+- **Context:** OQ-3.
+- **Decision:** Verdicts are `eligible`, `escalate`, `reject`. A small set of hard violations (e.g. sanctioned destination, traveler not an active employee) rejects outright; it cannot be overridden in the tool and the reason is logged.
+- **v2:** The corporation's travel manager can define and edit the rules, hard-reject rules included, in a policy file the system reads.

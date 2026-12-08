@@ -18,9 +18,9 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 
 - **SPEC-3.1** The agent gathers facts only through tools that call external systems (mock in v1).
 - **SPEC-3.2** Policy compliance is decided by a **deterministic pre-execution gate** in code, from verified tool results. Model output alone can never approve a trip.
-- **SPEC-3.3** Outcomes are one of: `eligible` (every rule passed on verified data), `escalate` (a rule failed, data was missing or unverifiable, or a system errored), or `reject` _(proposed: hard violations such as a sanctions hit)_.
+- **SPEC-3.3** Outcomes are one of: `eligible` (every rule passed on verified data), `escalate` (a rule failed, data was missing or unverifiable, or a system errored), or `reject` (a hard violation such as a sanctioned destination or a traveler who is not an active employee; not overridable in the tool). (D-009)
 - **SPEC-3.4** Escalations go to a human approver with findings: failed or unverifiable rules, the evidence for each, and the agent's recommendation.
-- **SPEC-3.5** The agent books through a supplier tool **only after a human confirms**. (D-006)
+- **SPEC-3.5** The agent books through a supplier tool **only after a human confirms**. For `eligible` trips the traveler confirms the exact itinerary and price; for escalations an approver decides first. No booking ever happens without a human click. (D-006, D-007)
 - **SPEC-3.6** A **post-execution gate** compares the booking to the approved request (price, fare class, dates, hotel) and flags any mismatch to a human.
 
 ## 4. Safety and quality targets
@@ -39,7 +39,11 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 ## 7. Supplier integrations
 
 - **SPEC-7.1** Flight and hotel search and booking sit behind supplier interfaces. v1 ships a mock supplier. Later targets: Travelfusion NDC API and Sabre NDC API. (D-005)
-- **SPEC-7.2** Google Flights is a desired fare-reference source. Google has no official public flights API, so how it is used is an open question (see [open-questions.md](open-questions.md)).
+- **SPEC-7.2** Escalations include a "compare on Google Flights" deep link for the same search. No scraped data enters the decision path in v1. (D-008)
+
+## 8. Policy configuration
+
+- **SPEC-8.1** v2: a corporate travel manager can define and edit policy rules, including hard-reject rules, in a policy file the system reads. (D-009)
 
 ## Still to specify
 
