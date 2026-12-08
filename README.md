@@ -31,6 +31,7 @@ Python 3.12+, `anthropic` and `openai` SDKs behind a provider adapter, `pydantic
 | Doc | What it holds |
 | --- | --- |
 | [docs/spec.md](docs/spec.md) | Requirements: what the system must do, numbered and testable |
+| [docs/policy.md](docs/policy.md) | Acme travel policy rules and mock edge cases |
 | [docs/design.md](docs/design.md) | Architecture and how the spec is met |
 | [docs/decisions.md](docs/decisions.md) | Decision log, one entry per design choice |
 | [docs/open-questions.md](docs/open-questions.md) | What is still undecided |

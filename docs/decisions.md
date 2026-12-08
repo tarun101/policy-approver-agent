@@ -40,3 +40,13 @@ One entry per design decision, newest last. Format: context, decision, consequen
 - **Context:** OQ-3.
 - **Decision:** Verdicts are `eligible`, `escalate`, `reject`. A small set of hard violations (e.g. sanctioned destination, traveler not an active employee) rejects outright; it cannot be overridden in the tool and the reason is logged.
 - **v2:** The corporation's travel manager can define and edit the rules, hard-reject rules included, in a policy file the system reads.
+
+## D-010 Acme policy: eight rules (2026-12-08)
+- **Decision:** Adopt rules R1–R8 as listed in [policy.md](policy.md): active employee and sanctions reject; advisory, advance booking, cabin, fare reasonableness, hotel cap and budget escalate; R8 fails closed on any unverified, stale or errored fact.
+
+## D-011 Declarative YAML policy (2026-12-08)
+- **Decision:** Rules live in a YAML policy file, validated by pydantic and evaluated by deterministic Python. The policy version and content hash go into every trace.
+- **Consequences:** Thresholds change without code changes (evals will show this), and the v2 travel-manager editing (D-009) has a natural home.
+
+## D-012 Mock edge cases (2026-12-08)
+- **Decision:** Mocks include price drift, offer expiry, HR timeout, conflicting HR/budget data, ambiguous destination, non-USD fare, and a prompt injection in the justification. See [policy.md](policy.md).

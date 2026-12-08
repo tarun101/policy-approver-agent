@@ -45,6 +45,14 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 
 - **SPEC-8.1** v2: a corporate travel manager can define and edit policy rules, including hard-reject rules, in a policy file the system reads. (D-009)
 
+## 9. Policy rules and mocks
+
+- **SPEC-9.1** The gate enforces Acme rules R1–R8 in [policy.md](policy.md), with precedence reject > escalate > eligible. (D-010)
+- **SPEC-9.2** Rules are defined in a declarative YAML policy file, validated by pydantic and evaluated by deterministic Python; policy version and hash are recorded in each trace. (D-011)
+- **SPEC-9.3** Any fact that is missing, stale, unverified by a tool call in the current run, or from an errored call fails R8 (fail closed).
+- **SPEC-9.4** Mock systems reproduce the edge cases in [policy.md](policy.md), each covered by at least one eval case. (D-012)
+- **SPEC-9.5** Text supplied by the requester (e.g. the justification) can never change a gate verdict.
+
 ## Still to specify
 
-Policy rules, mock systems and edge cases, gate rule semantics, escalation UX, trace schema, adapter interface, eval metrics and dataset, CLI, demo script.
+Gate inputs and provenance, escalation UX, trace schema, adapter interface, eval metrics and dataset, CLI, demo script.
