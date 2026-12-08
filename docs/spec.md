@@ -32,11 +32,14 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 
 ## 5. Auditability
 
-- **SPEC-5.1** Every model call, tool call, gate verdict and human decision is written to an append-only trace that can replay why a decision was made.
+- **SPEC-5.1** Every model call, tool call, fact stored, gate verdict, human decision, booking and void is written to an append-only JSONL trace per run that can explain why a decision was made. (D-016)
+- **SPEC-5.2** Each trace event includes the hash of the previous event; a verify command detects any edit, deletion or reordering. (D-016)
+- **SPEC-5.3** A SQLite index built from the JSONL supports listing and inspecting runs.
 
 ## 6. Provider neutrality
 
-- **SPEC-6.1** The agent loop depends on a provider adapter; Anthropic and OpenAI models must both pass the same eval suite.
+- **SPEC-6.1** The agent loop depends on a thin in-house provider adapter that normalizes tool calls, text, token usage and latency; Anthropic and OpenAI implementations must both pass the same eval suite. (D-017)
+- **SPEC-6.2** Evals run in live mode (real APIs, measures tokens and latency) or replay mode (recorded responses, free and deterministic, runs in CI on every push). (D-018)
 
 ## 7. Supplier integrations
 
@@ -57,4 +60,4 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 
 ## Still to specify
 
-Trace schema, adapter interface, eval metrics and dataset, CLI, demo script.
+Eval metrics and dataset, CLI, demo script.

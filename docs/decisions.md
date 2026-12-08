@@ -64,3 +64,14 @@ One entry per design decision, newest last. Format: context, decision, consequen
 ## D-015 Post-execution gate: exact itinerary, small price tolerance, auto-void (2026-12-08)
 - **Context:** OQ-13.
 - **Decision:** Flights, dates, cabin and hotel must match the approval exactly. Price may rise by a configurable tolerance (default $25 or 2%, in the policy YAML). Anything beyond is voided through the supplier's void call and escalated.
+
+## D-016 Tamper-evident JSONL traces with a SQLite index (2026-12-08)
+- **Context:** OQ-7.
+- **Decision:** One append-only JSONL file per run is the source of truth. Each event (model call, tool call, fact stored, gate verdict, human decision, booking, void) includes the previous event's hash. A SQLite index is built from the JSONL for list, show and verify.
+
+## D-017 Thin in-house provider adapter (2026-12-08)
+- **Context:** OQ-8.
+- **Decision:** One interface takes messages and tool schemas and returns normalized tool calls, text, token usage and latency. Anthropic and OpenAI implementations. No LiteLLM-style library.
+
+## D-018 Live and replay eval modes (2026-12-08)
+- **Decision:** Live mode calls real models and measures tokens and latency. Replay mode reuses recorded model responses from traces so the full suite runs free and deterministically in GitHub Actions on every push.
