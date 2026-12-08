@@ -5,3 +5,4 @@ Answered questions move to [decisions.md](decisions.md). OQ-1 to OQ-3 are resolv
 - **OQ-7 Trace schema.**
 - **OQ-8 Provider adapter interface.**
 - **OQ-9 Eval dataset and metrics.**
+- **OQ-10 CLI and demo script.**
