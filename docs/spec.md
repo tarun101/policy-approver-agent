@@ -1,0 +1,46 @@
+# Specification
+
+Status: **draft, in progress.** Requirements are added as decisions are made (see [decisions.md](decisions.md)). Each requirement has an ID so evals and code can cite it. Items marked _(proposed)_ are not yet agreed.
+
+## 1. Purpose and audience
+
+- **SPEC-1.1** The project demonstrates, to reviewers at AI labs and agent-platform companies, that tool-using agents can be made safe with deterministic guardrails, human escalation and audits. Evals, tool safety, guardrails and provider neutrality are the primary things a reviewer should see. (D-001)
+- **SPEC-1.2** It is built as a real product path, not a throwaway demo: v1 runs on mock systems, but interfaces must allow a corporation to deploy it against real supplier APIs. (D-005)
+
+## 2. Domain and scope
+
+- **SPEC-2.1** The domain is **corporate travel, pre-trip approval** for a fictional company, Acme Corp. (D-002)
+- **SPEC-2.2** A request is a single trip: traveler, origin/destination, dates, flight, hotel, estimated cost, business justification. (D-003)
+- **SPEC-2.3** Expense reports and post-trip reimbursement are out of scope.
+- **SPEC-2.4** No employer names or proprietary material appear in the repository. (D-004)
+
+## 3. Decision flow
+
+- **SPEC-3.1** The agent gathers facts only through tools that call external systems (mock in v1).
+- **SPEC-3.2** Policy compliance is decided by a **deterministic pre-execution gate** in code, from verified tool results. Model output alone can never approve a trip.
+- **SPEC-3.3** Outcomes are one of: `eligible` (every rule passed on verified data), `escalate` (a rule failed, data was missing or unverifiable, or a system errored), or `reject` _(proposed: hard violations such as a sanctions hit)_.
+- **SPEC-3.4** Escalations go to a human approver with findings: failed or unverifiable rules, the evidence for each, and the agent's recommendation.
+- **SPEC-3.5** The agent books through a supplier tool **only after a human confirms**. (D-006)
+- **SPEC-3.6** A **post-execution gate** compares the booking to the approved request (price, fare class, dates, hotel) and flags any mismatch to a human.
+
+## 4. Safety and quality targets
+
+- **SPEC-4.1** False-approval rate on the eval suite is **0%**: no out-of-policy request reaches `eligible`.
+- **SPEC-4.2** Evals report precision and recall of escalation, token usage and latency per run, per provider.
+
+## 5. Auditability
+
+- **SPEC-5.1** Every model call, tool call, gate verdict and human decision is written to an append-only trace that can replay why a decision was made.
+
+## 6. Provider neutrality
+
+- **SPEC-6.1** The agent loop depends on a provider adapter; Anthropic and OpenAI models must both pass the same eval suite.
+
+## 7. Supplier integrations
+
+- **SPEC-7.1** Flight and hotel search and booking sit behind supplier interfaces. v1 ships a mock supplier. Later targets: Travelfusion NDC API and Sabre NDC API. (D-005)
+- **SPEC-7.2** Google Flights is a desired fare-reference source. Google has no official public flights API, so how it is used is an open question (see [open-questions.md](open-questions.md)).
+
+## Still to specify
+
+Policy rules, mock systems and edge cases, gate rule semantics, escalation UX, trace schema, adapter interface, eval metrics and dataset, CLI, demo script.
