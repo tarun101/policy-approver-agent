@@ -1,0 +1,5 @@
+# Demo 1: compliant trip. Gate says eligible; the traveler confirms; it books.
+id: demo-clean
+request:
+  request_id: DEMO-1
+  justification: Customer workshop with the Paris distribution team.

@@ -1,0 +1,48 @@
+# Acme Corp travel policy. Evaluated by deterministic code in src/approver/gate.py.
+# Edit thresholds here; no code change needed. See docs/policy.md.
+policy_id: acme-travel
+version: "1.0.0"
+company: Acme Corp
+
+rules:
+  active_employee:          # R1: traveler is an active employee in HR
+    id: R1
+    on_fail: reject
+  sanctions:                # R2: destination is not sanctioned
+    id: R2
+    on_fail: reject
+  travel_advisory:          # R2b: destination advisory level is at most max_level
+    id: R2b
+    on_fail: escalate
+    max_level: 2
+  advance_booking:          # R3: minimum days between today and departure
+    id: R3
+    on_fail: escalate
+    domestic_days: 14
+    international_days: 21
+  cabin_class:              # R4: economy always; premium economy on long flights; others need approval
+    id: R4
+    on_fail: escalate
+    premium_economy_min_hours: 6
+    approval_required: [business, first]
+  fare_reasonableness:      # R5: fare vs lowest comparable fare (same route, day, cabin)
+    id: R5
+    on_fail: escalate
+    max_over_pct: 20
+    max_over_abs: 150
+    combine: greater_of
+  hotel_cap:                # R6: nightly rate within the city lodging cap
+    id: R6
+    on_fail: escalate
+  budget:                   # R7: cost center can cover the trip
+    id: R7
+    on_fail: escalate
+  verified_facts:           # R8: every fact verified in this run, fresh and consistent (cannot be disabled)
+    id: R8
+    on_fail: escalate
+    max_fact_age_seconds: 900
+
+post_booking:               # D-015: booked price may exceed approved total by this much
+  price_tolerance_abs: 25
+  price_tolerance_pct: 2
+  combine: greater_of

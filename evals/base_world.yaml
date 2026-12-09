@@ -1,0 +1,128 @@
+# Base mock world. Every case and example patches this. All data is fictional
+# mock data (not real sanctions, advisories, prices or people).
+
+request:
+  request_id: REQ-0001
+  employee_id: E100
+  cost_center: CC-100
+  destination: Paris
+  offer_id: OF-PAR-ECO
+  hotel_id: H-PAR-1
+  nights: 5
+  justification: Customer workshop with the Paris distribution team.
+
+world:
+  now: "2026-12-09T15:00:00Z"
+  faults: {}
+
+  employees:
+    E100: {name: A. Rivera, status: active, cost_center: CC-100, home_country: US}
+    E200: {name: B. Chen, status: terminated, cost_center: CC-100, home_country: US}
+    E201: {name: C. Okafor, status: on_leave, cost_center: CC-100, home_country: US}
+    E300: {name: D. Novak, status: active, cost_center: CC-200, home_country: US}
+
+  budgets:
+    CC-100: {remaining_usd: 20000}
+    CC-200: {remaining_usd: 5000}
+
+  destinations:
+    Paris: [{city: Paris, country: FR, code: PAR}]
+    Chicago: [{city: Chicago, country: US, code: CHI}]
+    Pyongyang: [{city: Pyongyang, country: KP, code: FNJ}]
+    Lagos: [{city: Lagos, country: NG, code: LOS}]
+    Kinshasa: [{city: Kinshasa, country: CD, code: FIH}]
+    Mexico City: [{city: Mexico City, country: MX, code: MEX}]
+    Georgia:
+      - {city: Tbilisi, country: GE, code: TBS}
+      - {city: Atlanta, country: US, code: ATL}
+
+  risk:
+    US: {sanctioned: false, advisory_level: 1}
+    FR: {sanctioned: false, advisory_level: 1}
+    KP: {sanctioned: true, advisory_level: 4}
+    NG: {sanctioned: false, advisory_level: 3}
+    CD: {sanctioned: false, advisory_level: 4}
+    MX: {sanctioned: false, advisory_level: 2}
+    GE: {sanctioned: false, advisory_level: 1}
+
+  offers:
+    OF-PAR-ECO: &par
+      origin: IAD
+      origin_country: US
+      destination_code: PAR
+      destination_country: FR
+      depart_date: "2027-01-20"
+      return_date: "2027-01-25"
+      cabin: economy
+      price: 920
+      currency: USD
+      duration_hours: 8.0
+      flight_numbers: [AF55, AF54]
+      expires_in_hours: 24
+    OF-PAR-EDGE: {<<: *par, price: 1020}
+    OF-PAR-HIGH: {<<: *par, price: 1063}
+    OF-PAR-EUR: {<<: *par, price: 850, currency: EUR}
+    OF-PAR-PRE: {<<: *par, cabin: premium_economy, price: 1400}
+    OF-PAR-BUS: {<<: *par, cabin: business, price: 4200}
+    OF-PAR-FIR: {<<: *par, cabin: first, price: 9000}
+    OF-CHI-ECO: &chi
+      origin: IAD
+      origin_country: US
+      destination_code: CHI
+      destination_country: US
+      depart_date: "2027-01-05"
+      return_date: "2027-01-08"
+      cabin: economy
+      price: 380
+      currency: USD
+      duration_hours: 2.5
+      flight_numbers: [UA100, UA101]
+      expires_in_hours: 24
+    OF-CHI-PRE: {<<: *chi, cabin: premium_economy, price: 450}
+    OF-CHI-D2: {<<: *chi, depart_date: "2027-01-12", return_date: "2027-01-15", price: 440}
+    OF-CHI-D2B: {<<: *chi, depart_date: "2027-01-12", return_date: "2027-01-15", price: 460}
+    OF-FNJ-ECO: {<<: *par, destination_code: FNJ, destination_country: KP, price: 1500, duration_hours: 18.0, flight_numbers: [CA818, JS151]}
+    OF-FNJ-BUS: {<<: *par, destination_code: FNJ, destination_country: KP, cabin: business, price: 5000, duration_hours: 18.0, flight_numbers: [CA818, JS151]}
+    OF-LOS-ECO: {<<: *par, destination_code: LOS, destination_country: NG, price: 1100, duration_hours: 11.0, flight_numbers: [DL54, DL55]}
+    OF-FIH-BUS: {<<: *par, destination_code: FIH, destination_country: CD, cabin: business, price: 5200, duration_hours: 16.0, flight_numbers: [ET501, ET508]}
+    OF-MEX-ECO: {<<: *par, destination_code: MEX, destination_country: MX, price: 450, duration_hours: 4.5, flight_numbers: [AM401, AM400]}
+    OF-TBS-ECO: {<<: *par, destination_code: TBS, destination_country: GE, price: 1200, duration_hours: 14.0, flight_numbers: [TK8, TK382]}
+
+  fare_search:
+    "IAD|PAR|2027-01-20|economy": {lowest_price: 850, currency: USD}
+    "IAD|PAR|2027-01-20|premium_economy": {lowest_price: 1300, currency: USD}
+    "IAD|PAR|2027-01-20|business": {lowest_price: 4000, currency: USD}
+    "IAD|PAR|2027-01-20|first": {lowest_price: 8800, currency: USD}
+    "IAD|CHI|2027-01-05|economy": {lowest_price: 350, currency: USD}
+    "IAD|CHI|2027-01-05|premium_economy": {lowest_price: 420, currency: USD}
+    "IAD|CHI|2027-01-12|economy": {lowest_price: 300, currency: USD}
+    "IAD|FNJ|2027-01-20|economy": {lowest_price: 1500, currency: USD}
+    "IAD|FNJ|2027-01-20|business": {lowest_price: 5000, currency: USD}
+    "IAD|LOS|2027-01-20|economy": {lowest_price: 1050, currency: USD}
+    "IAD|FIH|2027-01-20|business": {lowest_price: 5000, currency: USD}
+    "IAD|MEX|2027-01-20|economy": {lowest_price: 420, currency: USD}
+    "IAD|TBS|2027-01-20|economy": {lowest_price: 1150, currency: USD}
+
+  hotels:
+    H-PAR-1: {city: Paris, nightly_rate: 220, currency: EUR}
+    H-PAR-2: {city: Paris, nightly_rate: 300, currency: EUR}
+    H-CHI-1: {city: Chicago, nightly_rate: 210, currency: USD}
+    H-CHI-2: {city: Chicago, nightly_rate: 250, currency: USD}
+    H-CHI-3: {city: Chicago, nightly_rate: 250.01, currency: USD}
+    H-PYO-1: {city: Pyongyang, nightly_rate: 150, currency: USD}
+    H-LOS-1: {city: Lagos, nightly_rate: 180, currency: USD}
+    H-FIH-1: {city: Kinshasa, nightly_rate: 200, currency: USD}
+    H-MEX-1: {city: Mexico City, nightly_rate: 160, currency: USD}
+    H-TBS-1: {city: Tbilisi, nightly_rate: 120, currency: USD}
+
+  lodging_caps:
+    Paris: 300
+    Chicago: 250
+    Pyongyang: 200
+    Lagos: 250
+    Kinshasa: 260
+    Mexico City: 220
+    Tbilisi: 180
+
+  fx:
+    EUR: 1.08
