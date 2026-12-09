@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "policy-approver-agent"
+version = "0.1.0"
+description = "Corporate travel approval agent with deterministic policy gates, human-in-the-loop escalation and tamper-evident audit traces."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+dependencies = [
+  "anthropic>=2.18",
+  "openai>=3.66",
+  "pydantic>=2.10",
+  "pyyaml>=6.0",
+  "typer>=0.15",
+  "rich>=13.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+approver = "approver.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/approver"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

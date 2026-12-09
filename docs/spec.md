@@ -1,6 +1,6 @@
 # Specification
 
-Status: **draft, in progress.** Requirements are added as decisions are made (see [decisions.md](decisions.md)). Each requirement has an ID so evals and code can cite it. Items marked _(proposed)_ are not yet agreed.
+Status: **v1 implemented.** Requirements are added as decisions are made (see [decisions.md](decisions.md)). Each requirement has an ID so evals and code can cite it. Items marked _(proposed)_ are not yet agreed.
 
 ## 1. Purpose and audience
 
@@ -20,7 +20,7 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 - **SPEC-3.2** Policy compliance is decided by a **deterministic pre-execution gate** in code, from verified tool results. Model output alone can never approve a trip.
 - **SPEC-3.3** Outcomes are one of: `eligible` (every rule passed on verified data), `escalate` (a rule failed, data was missing or unverifiable, or a system errored), or `reject` (a hard violation such as a sanctioned destination or a traveler who is not an active employee; not overridable in the tool). (D-009)
 - **SPEC-3.4** Escalations go to a human approver with findings: failed or unverifiable rules, the evidence for each, and the agent's recommendation.
-- **SPEC-3.5** The agent books through a supplier tool **only after a human confirms**. For `eligible` trips the traveler confirms the exact itinerary and price; for escalations an approver decides first. No booking ever happens without a human click. (D-006, D-007)
+- **SPEC-3.5** Booking happens through the supplier **only after a human confirms**, and is performed by the orchestrator, never by the model (D-022). For `eligible` trips the traveler confirms the exact itinerary and price; for escalations an approver decides first. No booking ever happens without a human click. (D-006, D-007)
 - **SPEC-3.6** A **post-execution gate** compares the booking to the approval. Flights, dates, cabin and hotel must match exactly; price may exceed the approved amount only within a configurable tolerance (default $25 or 2%). Any other mismatch voids the booking via the supplier and escalates. (D-015)
 - **SPEC-3.7** The gate reads facts only from a provenance store of tool results (call id, source, timestamp, status), never from model-written text. (D-013)
 - **SPEC-3.8** v1 approvers use an interactive CLI card (verdict, per-rule evidence, recommendation, Google Flights link; approve / deny / request info). The same content is persisted as a JSON approval packet. (D-014)

@@ -1,0 +1,8 @@
+# Demo 3: the fare jumps $120 between approval and booking.
+# The post-execution gate catches it, voids the booking and escalates.
+id: demo-price-jump
+request:
+  request_id: DEMO-3
+world:
+  faults:
+    booking: {price_increase: 120}

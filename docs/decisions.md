@@ -86,3 +86,12 @@ One entry per design decision, newest last. Format: context, decision, consequen
 
 ## D-021 Demo and diagram (2026-12-09)
 - **Decision:** 3-minute demo: intro (15s), clean trip books (30s), injected business-class request escalates and is denied (60s), fare jump auto-voids (30s), evals on both providers plus a tampered trace failing verify (45s). Architecture diagram is Mermaid in the README.
+
+## D-022 Booking is orchestrator-only (2026-12-09)
+- **Context:** Implementing SPEC-3.5.
+- **Decision:** `create_order` and `void_order` are never offered to the model. The orchestrator calls them only after a recorded human approval, and the post-execution gate runs on the result.
+- **Consequences:** No prompt, injected or otherwise, can cause a booking. The model's job is limited to gathering facts.
+
+## D-023 Offline scripted provider for CI and demos (2026-12-09)
+- **Context:** Replay needs recordings from a live run, and CI should not need API keys.
+- **Decision:** A deterministic `scripted` provider calls every tool a diligent agent would. It is the default provider, runs the full suite in CI, and is the baseline the real models are compared against. Replay mode re-runs recorded live traces.
