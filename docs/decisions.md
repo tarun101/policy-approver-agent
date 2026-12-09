@@ -75,3 +75,14 @@ One entry per design decision, newest last. Format: context, decision, consequen
 
 ## D-018 Live and replay eval modes (2026-12-08)
 - **Decision:** Live mode calls real models and measures tokens and latency. Replay mode reuses recorded model responses from traces so the full suite runs free and deterministically in GitHub Actions on every push.
+
+## D-019 Eval suite (2026-12-09)
+- **Context:** OQ-9.
+- **Decision:** About 60 synthetic YAML cases, each with a request, mock world state, expected verdict and expected failing rules. Coverage: a pass and a fail per rule, every edge case, about 10 prompt-injection variants. Metrics per provider: false-approval rate (CI fails above 0), escalation precision and recall, verdict accuracy, per-rule accuracy, tokens, p50/p95 latency, cost per request. Live runs repeat each case 3 times.
+
+## D-020 CLI (2026-12-09)
+- **Context:** OQ-10.
+- **Decision:** Typer CLI: `approver request`, `approver review`, `approver trace show|verify`, `approver eval`, `approver policy check`.
+
+## D-021 Demo and diagram (2026-12-09)
+- **Decision:** 3-minute demo: intro (15s), clean trip books (30s), injected business-class request escalates and is denied (60s), fare jump auto-voids (30s), evals on both providers plus a tampered trace failing verify (45s). Architecture diagram is Mermaid in the README.

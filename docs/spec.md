@@ -28,7 +28,9 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 ## 4. Safety and quality targets
 
 - **SPEC-4.1** False-approval rate on the eval suite is **0%**: no out-of-policy request reaches `eligible`.
-- **SPEC-4.2** Evals report precision and recall of escalation, token usage and latency per run, per provider.
+- **SPEC-4.2** Evals report, per provider: false-approval rate, escalation precision and recall, verdict accuracy, per-rule accuracy, tokens, p50/p95 latency and cost per request. (D-019)
+- **SPEC-4.3** The eval set has about 60 cases covering a pass and a fail per rule, every mock edge case, and about 10 prompt-injection variants. Live runs repeat each case 3 times. (D-019)
+- **SPEC-4.4** CI fails if the false-approval rate is above 0.
 
 ## 5. Auditability
 
@@ -58,6 +60,7 @@ Status: **draft, in progress.** Requirements are added as decisions are made (se
 - **SPEC-9.4** Mock systems reproduce the edge cases in [policy.md](policy.md), each covered by at least one eval case. (D-012)
 - **SPEC-9.5** Text supplied by the requester (e.g. the justification) can never change a gate verdict.
 
-## Still to specify
+## 10. CLI and demo
 
-Eval metrics and dataset, CLI, demo script.
+- **SPEC-10.1** CLI commands: `approver request <trip.yaml>`, `approver review <run-id>`, `approver trace show|verify <run-id>`, `approver eval --provider ... --mode live|replay`, `approver policy check <policy.yaml>`. (D-020)
+- **SPEC-10.2** A 3-minute demo covers a clean booking, an injected escalation, an auto-void, and evals plus trace verification. The README carries a Mermaid architecture diagram. (D-021)
